@@ -1,25 +1,27 @@
+# Dependabot configuration
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Only GitHub Actions is enabled by default, because an ecosystem without manifests makes every
+# Dependabot run fail. Add a block for each package manager your project actually uses, e.g.:
+#
+#   - package-ecosystem: "npm"        # also: pip, pub, cargo, gomod, gradle, maven, docker, ...
+#     directory: "/"                  # folder containing package.json / requirements.txt / pubspec.yaml
+#     schedule: { interval: "weekly" }
+#     open-pull-requests-limit: 5
+#     labels: ["dependencies"]
+#     commit-message: { prefix: "chore(deps)" }
+
 version: 2
 updates:
-  # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "chore(deps)"
-
-  # Maintain dependencies for npm/pnpm
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "chore(deps)"
-
-  # Maintain dependencies for landing-page
-  - package-ecosystem: "npm"
-    directory: "/landing-page"
-    schedule:
-      interval: "weekly"
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
+    labels:
+      - "dependencies"
     commit-message:
       prefix: "chore(deps)"
